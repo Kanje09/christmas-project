@@ -1,0 +1,217 @@
+:root{
+  --bg1: #071726;
+  --bg2: #07273a;
+  --tree-dark: #0b5b2d;
+  --tree-mid: #11804a;
+  --tree-light: #28b072;
+  --star: #ffd24d;
+  --trunk: #6b3b1e;
+  --text: #fff7ee;
+  --muted: rgba(255,255,255,0.72);
+  --max-width:1100px;
+}
+
+/* reset */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+body{
+  background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+/* wrapper centers everything and limits width */
+.wrap{
+  width:100%;
+  max-width:var(--max-width);
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  padding:22px;
+}
+
+/* overlay top bar for datetime */
+.overlay{
+  position:absolute;
+  left:0;right:0;top:18px;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+}
+#datetime{
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  color:var(--muted);
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:600;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  letter-spacing:0.6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* main scene */
+.scene{
+  min-height:70vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding-top:36px;
+  padding-bottom:36px;
+}
+
+/* greeting */
+.greeting{
+  margin:0;
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  font-weight:900;
+  letter-spacing:6px;
+  color:var(--text);
+  text-align:center;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* tree container */
+.tree-wrap{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* tree */
+.tree{
+  width: min(60vw, 520px);
+  max-width:520px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding-bottom:20px;
+}
+
+/* star */
+.star{
+  color:var(--star);
+  font-size: clamp(1.4rem, 3.6vw, 2.4rem);
+  filter: drop-shadow(0 6px 18px rgba(255,210,80,0.18));
+  margin-bottom:6px;
+  z-index:20;
+  transform:translateY(-6px);
+}
+
+/* tree layers made with polygon-like shapes using border trick */
+.branch{
+  width:0;height:0;
+  border-left: 260px solid transparent;
+  border-right:260px solid transparent;
+  border-bottom: 140px solid var(--tree-dark);
+  margin-top:-40px;
+  border-radius:8px;
+  position:relative;
+  z-index:1;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+.b2{border-left-width:220px;border-right-width:220px;border-bottom-width:130px;border-bottom-color:var(--tree-mid);margin-top:-34px;z-index:2}
+.b3{border-left-width:180px;border-right-width:180px;border-bottom-width:120px;border-bottom-color:var(--tree-light);margin-top:-28px;z-index:3}
+.b4{border-left-width:140px;border-right-width:140px;border-bottom-width:110px;border-bottom-color:var(--tree-mid);margin-top:-22px;z-index:4}
+
+/* trunk */
+.trunk{
+  width:68px;
+  height:64px;
+  background: linear-gradient(180deg,#6b3b1e,#4a2914);
+  border-radius:8px;
+  margin-top:-6px;
+  box-shadow: inset 0 -8px 14px rgba(0,0,0,0.3);
+  z-index:0;
+}
+
+/* lights layer */
+.lights{
+  position:absolute;
+  left:0;right:0;top:0;bottom:0;
+  pointer-events:none;
+  z-index:30;
+}
+.bulb{
+  --size:14px;
+  position:absolute;
+  width:var(--size);
+  height:var(--size);
+  left:var(--x);
+  top:var(--y);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 -2px 2px rgba(0,0,0,0.2);
+  transition: box-shadow .35s ease, background .35s ease, transform .25s ease;
+  filter: blur(0.0px);
+  opacity:0.85;
+  transform-origin:center;
+}
+
+/* default bulb colors (when lit will override) */
+.bulb:nth-child(1){background:#ff6b6b}
+.bulb:nth-child(2){background:#ffd24d}
+.bulb:nth-child(3){background:#6ef0cf}
+.bulb:nth-child(4){background:#ffd24d}
+.bulb:nth-child(5){background:#8ad1ff}
+.bulb:nth-child(6){background:#ff9ad6}
+.bulb:nth-child(7){background:#ffd24d}
+.bulb:nth-child(8){background:#ff6b6b}
+.bulb:nth-child(9){background:#6ef0cf}
+.bulb:nth-child(10){background:#8ad1ff}
+
+/* unlit appearance */
+.bulb{ filter: brightness(0.45) saturate(0.7); opacity:0.8; }
+
+/* lit state - strong glow */
+.bulb.lit{
+  filter: brightness(1.2) saturate(1.1);
+  box-shadow: 0 6px 26px rgba(255,200,80,0.25), 0 0 22px currentColor;
+  transform: translate(-50%,-50%) scale(1.08);
+  animation: sparkle 1.8s infinite ease-in-out;
+}
+
+/* sparkle alternate */
+@keyframes sparkle{
+  0%{ filter: brightness(1.05) saturate(1.1); transform: translate(-50%,-50%) scale(1.02)}
+  50%{ filter: brightness(1.5) saturate(1.35); transform: translate(-50%,-50%) scale(1.12)}
+  100%{ filter: brightness(1.05) saturate(1.1); transform: translate(-50%,-50%) scale(1.02)}
+}
+
+/* canvas covers whole wrapper for snow */
+#snow-canvas{
+  position:absolute;
+  left:0;right:0;top:0;bottom:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:10;
+}
+
+/* footer/credit (invisible by default) */
+.credit{ display:none }
+
+/* responsive tweaks */
+@media (max-width:780px){
+  .greeting{ font-size: clamp(1.6rem, 9vw, 3.4rem); letter-spacing:4px}
+  .branch{ border-left-width:170px;border-right-width:170px}
+  .b2{border-left-width:150px;border-right-width:150px}
+  .b3{border-left-width:120px;border-right-width:120px}
+  .b4{border-left-width:90px;border-right-width:90px}
+  .tree{width:80vw; max-width:360px}
+  .bulb{ --size:12px }
+}
+
+/* reduced motion: static presentation */
+@media (prefers-reduced-motion: reduce){
+  .bulb, .greeting, .branch { transition: none !important; animation: none !important }
+}

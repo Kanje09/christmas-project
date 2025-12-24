@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MERRY CHRISTMAS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="overlay">
+            <div id="datetime" aria-live="polite"></div>
+        </header>
+
+        <main class="scene" role="main" aria-label="Christmas scene">
+            <h1 class="greeting">MERRY CHRISTMAS</h1>
+
+            <div class="tree-wrap" aria-hidden="false">
+                <div class="tree">
+                    <div class="star">★</div>
+
+                    <!-- tree layers -->
+                    <div class="branch b1"></div>
+                    <div class="branch b2"></div>
+                    <div class="branch b3"></div>
+                    <div class="branch b4"></div>
+
+                    <!-- lights (positioned absolutely on the tree) -->
+                    <div class="lights">
+                        <span class="bulb" style="--x:50%; --y:18%"></span>
+                        <span class="bulb" style="--x:28%; --y:30%"></span>
+                        <span class="bulb" style="--x:72%; --y:30%"></span>
+                        <span class="bulb" style="--x:20%; --y:46%"></span>
+                        <span class="bulb" style="--x:38%; --y:55%"></span>
+                        <span class="bulb" style="--x:62%; --y:55%"></span>
+                        <span class="bulb" style="--x:80%; --y:46%"></span>
+                        <span class="bulb" style="--x:34%; --y:70%"></span>
+                        <span class="bulb" style="--x:50%; --y:78%"></span>
+                        <span class="bulb" style="--x:66%; --y:70%"></span>
+                    </div>
+
+                    <div class="trunk"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- canvas for snowfall -->
+        <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+        <footer class="credit" aria-hidden="true"></footer>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
