@@ -177,3 +177,12 @@ window.addEventListener("pagehide", () => {
 window.addEventListener("beforeunload", () => {
   stopSnow();
 });
+
+const audio = new Audio("./songs/last-christmas.mp3");
+audio.loop = true;
+
+function startAudio() {
+  audio.play().catch(() => {});
+  document.removeEventListener("click", startAudio);
+  document.removeEventListener("keydown", startAudio);
+}
