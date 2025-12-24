@@ -209,9 +209,42 @@ body{
   .b4{border-left-width:90px;border-right-width:90px}
   .tree{width:80vw; max-width:360px}
   .bulb{ --size:12px }
+  #audio-button {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width:480px){
+  #audio-button {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    bottom: 10px;
+    right: 10px;
+  }
 }
 
 /* reduced motion: static presentation */
 @media (prefers-reduced-motion: reduce){
   .bulb, .greeting, .branch { transition: none !important; animation: none !important }
+}
+
+#audio-button {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  letter-spacing: 0.6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  border: none;
+  cursor: pointer;
+  transition: background .3s ease, box-shadow .3s ease;
 }

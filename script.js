@@ -178,7 +178,9 @@ window.addEventListener("beforeunload", () => {
   stopSnow();
 });
 
-const audio = new Audio("./songs/last-christmas.mp3");
+const audio = document.querySelector("audio");
+document.addEventListener("click", startAudio);
+document.addEventListener("keydown", startAudio);
 audio.loop = true;
 
 function startAudio() {
